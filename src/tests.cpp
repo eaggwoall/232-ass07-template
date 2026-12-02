@@ -104,12 +104,29 @@ void test_list_add_null_guard(void)
 /// "Circle", "Square", "Rectangle" and isSorted() is true.
 void test_insertionSort_orders_by_area(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    ShapeList list;
+    int result1 = list.addShape(new Rectangle(2, 5));
+    int result2 = list.addShape(new Circle(1));
+    int result3 = list.addShape(new Square(2));
+
+    list.insertionSort();
+
+    TEST_ASSERT_TRUE_MESSAGE(list.nameAt(0) == "Circle", "Circle should be at index 0");
+    TEST_ASSERT_TRUE_MESSAGE(list.nameAt(1) == "Square", "Square should be at index 1");
+    TEST_ASSERT_TRUE_MESSAGE(list.nameAt(2) == "Rectangle", "Rectangle should be at index 2");
+    TEST_ASSERT_TRUE_MESSAGE(list.isSorted(), "List is not sorted by area");
 }
 
 /// Call insertionSort() on an EMPTY list: no crash, length() is 0.
 /// Then add ONE shape and sort again: length() is 1 and nameAt(0) is unchanged.
 void test_insertionSort_empty_and_single(void)
 {
-    TEST_ASSERT_TRUE_MESSAGE(0, "TODO: Implement this test");
+    ShapeList list;
+    list.insertionSort();
+    TEST_ASSERT_TRUE_MESSAGE(list.length() == 0, "Empty list length is incorrect");
+
+    list.addShape(new Circle(1));
+    list.insertionSort();
+    TEST_ASSERT_TRUE_MESSAGE(list.length() == 1, "List length is incorrect");
+    TEST_ASSERT_TRUE_MESSAGE(list.nameAt(0) == "Circle", "Circle should be at index 0"); 
 }

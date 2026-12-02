@@ -124,7 +124,12 @@ int ShapeList::addShape(Shape *newShapePtr)
 bool ShapeList::removeFirst()
 {
     // TODO: implement
-    return false;
+    if (data.empty()){
+        return false;
+    }
+    delete data.front();
+    data.pop_front();
+    return true;
 }
 
 /// Number of shapes in the list.
@@ -138,15 +143,21 @@ int ShapeList::length() const
 double ShapeList::totalArea() const
 {
     // TODO: implement
-    
-    return 0.0;
+    double total = 0.0;
+    for (const Shape *shapePtr : data){
+        total += shapePtr->area();
+    }
+    return total;
 }
 
 /// One line per shape: name, one space, area. Return the number of shapes.
 int ShapeList::printList() const
 {
     // TODO: implement
-    return 0;
+    for (const Shape *shapePtr : data){
+        std::cout << shapePtr->name() << " " << shapePtr->area() << std::endl;
+    }
+    return static_cast<int>(data.size());
 }
 
 /// area() of the shape at index, or std::nullopt if index is out of range.
@@ -154,14 +165,22 @@ int ShapeList::printList() const
 std::optional<double> ShapeList::areaAt(int index) const
 {
     // TODO: implement
-    return std::nullopt;
+    if (index < 0 || index >= static_cast<int>(data.size())){
+        return std::nullopt;
+    }
+    auto shapeIt = std::next(data.begin(), index);
+    return std::optional<double>((*shapeIt)->area());
 }
 
 /// name() of the shape at index, or std::nullopt if index is out of range.
 std::optional<std::string> ShapeList::nameAt(int index) const
 {
     // TODO: implement
-    return std::nullopt;
+    if (index < 0 || index >= static_cast<int>(data.size())){
+        return std::nullopt;
+    }
+    auto shapeIt = std::next(data.begin(), index);
+    return std::optional<std::string>((*shapeIt)->name());
 }
 
 /// Your own STABLE insertion sort, smallest area first.
@@ -171,11 +190,41 @@ std::optional<std::string> ShapeList::nameAt(int index) const
 void ShapeList::insertionSort()
 {
     // TODO: implement
+    for (auto it = data.begin(); it != data.end(); ){
+        auto next = std::next(it);
+
+        if (it != data.begin()){
+            auto position = it;
+
+            while (position != data.begin()){
+                auto previous = std::prev(position);
+
+                if (!(**position < **previous)){
+                    break;
+                }
+
+                data.splice(previous, data, position);
+            }
+        }
+
+        it = next;
+    }
 }
 
 /// True if no shape is smaller than the one before it.
 bool ShapeList::isSorted() const
 {
     // TODO: implement
-    return false;
+    if (data.size() < 2){
+        return true;
+    }
+
+    for (auto it = data.begin(); std::next(it) != data.end(); ++it){
+        auto next = std::next(it);
+        if (**next < **it){
+            return false;
+        }
+    }
+
+    return true;
 }
